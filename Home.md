@@ -24,7 +24,8 @@ OR
 
 New-AzVm -ResourceGroupName [sandbox resource group name] -Name "testvm-eus-01" -Credential (Get-Credential) -Location "East US" -Image UbuntuLTS -OpenPorts 22 -PublicIpAddressName "testvm-01"
 
-### Note: if you change the public Ip address name then make sure to remember it when making commands. But if you only name the VM, then that name applies to the rest of the resources under the resource group.
+### Note: 
+if you change the public Ip address name then make sure to remember it when making commands. But if you only name the VM, then that name applies to the rest of the resources under the resource group.
  
 To list the VMs in your subscription: Get-AzVM -Status
 
@@ -65,7 +66,7 @@ First you need to get the public IP address: Get-AzPublicIpAddress -ResourceGrou
 Next: ssh <usernameUsedWhenCreatingTheVM>@<PublicIpAddress>
 The VM will ask you for the password used when creating the VM, enter it then you should be logged into the VM.
 
-#To delete a VM
+# To delete a VM
 First you shutdown the VM: Stop-AzVM -Name <nameOfTheVm> -ResourceGroupName <ResourceGroupName>
 Now, we can delete the VM: Remove-AzVM -Name <NameOfVm> -ResourceGroupName <ResourceGroupName>
 To view all the remaining resources in the group: Get-AzResource -ResourceGroupName <ResourceGroupName> | Format-Table

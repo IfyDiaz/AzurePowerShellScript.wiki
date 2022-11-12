@@ -1,15 +1,15 @@
 # PowerShell with Azure from your local terminal
 
-First you need to have the latest powershell version installed.
-Next is to install the AZ module: Install-Module -Name Az -Scope CurrentUser -Repository PSGallery -Force
-To connect your local AZ powershell installation to your Azure subscription: Connect-AzAccount
-If you wish to see all subscriptions tied to your local azure powershell installation: Get-AzSubscription
-To get the active subscription (one sub can be active at a time): Get-AzContext
-To change the active subscription to a specific one: Set-AzContext -Subscription '00000000-0000-0000-0000-000000000000'
-To get the list of all resource groups within the subscription: Get-AzResourceGroup or Get-AzResourceGroup | Format-Table
-To create a resource group: New-AzResourceGroup -Name <name> -Location <location>
-To verify that resources were created: Get-AzResource or Get-AzResource | Format-table
-To search for a specific resource: Get-AzResource -ResourceGroupName ExerciseResources
+* First you need to have the latest powershell version installed.
+* Next is to install the AZ module: Install-Module -Name Az -Scope CurrentUser -Repository PSGallery -Force
+* To connect your local AZ powershell installation to your Azure subscription: Connect-AzAccount
+* If you wish to see all subscriptions tied to your local azure powershell installation: Get-AzSubscription
+* To get the active subscription (one sub can be active at a time): Get-AzContext
+* To change the active subscription to a specific one: Set-AzContext -Subscription '00000000-0000-0000-0000-000000000000'
+* To get the list of all resource groups within the subscription: Get-AzResourceGroup or Get-AzResourceGroup | Format-Table
+* To create a resource group: New-AzResourceGroup -Name <name> -Location <location>
+* To verify that resources were created: Get-AzResource or Get-AzResource | Format-table
+* To search for a specific resource: Get-AzResource -ResourceGroupName ExerciseResources
 
 # Creating a VM from local powerShell install
 
@@ -27,9 +27,9 @@ New-AzVm -ResourceGroupName [sandbox resource group name] -Name "testvm-eus-01" 
 ### Note: 
 if you change the public Ip address name then make sure to remember it when making commands. But if you only name the VM, then that name applies to the rest of the resources under the resource group.
  
-To list the VMs in your subscription: Get-AzVM -Status
+* To list the VMs in your subscription: Get-AzVM -Status
 
-Once the virtual machine is created, you can assign the name of the machine and it’s resource group to a preferred variable. This way when you call that variable, it displays the properties saved to it.
+* Once the virtual machine is created, you can assign the name of the machine and it’s resource group to a preferred variable. This way when you call that variable, it displays the properties saved to it.
 
 ### Example: 
 
@@ -52,22 +52,20 @@ StorageProfile    : {ImageReference, OsDisk, DataDisks}
 
 ## You can then use the dot notation to access other properties like:
 
-$NorthEUVm.Location
+* $NorthEUVm.Location
+* This should output: eastus.
 
-This should output: eastus.
-
-$NorthEUVm.OSProfile.ComputerName
-
-This should output: testvm-northEU (if this was the name used).
+* $NorthEUVm.OSProfile.ComputerName
+* This should output: testvm-northEU (if this was the name used).
 
 # SSH into the VM
-First you need to get the public IP address: Get-AzPublicIpAddress -ResourceGroupName < resource group name> -Name <PublicIpAddressName>
+* First you need to get the public IP address: Get-AzPublicIpAddress -ResourceGroupName < resource group name> -Name <PublicIpAddressName>
 
-Next: ssh <usernameUsedWhenCreatingTheVM>@<PublicIpAddress>
+* Next: ssh <usernameUsedWhenCreatingTheVM>@<PublicIpAddress>
 The VM will ask you for the password used when creating the VM, enter it then you should be logged into the VM.
 
 # To delete a VM
-First you shutdown the VM: Stop-AzVM -Name <nameOfTheVm> -ResourceGroupName <ResourceGroupName>
-Now, we can delete the VM: Remove-AzVM -Name <NameOfVm> -ResourceGroupName <ResourceGroupName>
-To view all the remaining resources in the group: Get-AzResource -ResourceGroupName <ResourceGroupName> | Format-Table
-To delete the rest of the resources all at once, we do this: Remove-AzResourceGroup -Name <nameOfResourceGroup>
+* First you shutdown the VM: Stop-AzVM -Name <nameOfTheVm> -ResourceGroupName <ResourceGroupName>
+* Now, we can delete the VM: Remove-AzVM -Name <NameOfVm> -ResourceGroupName <ResourceGroupName>
+* To view all the remaining resources in the group: Get-AzResource -ResourceGroupName <ResourceGroupName> | Format-Table
+* To delete the rest of the resources all at once, we do this: Remove-AzResourceGroup -Name <nameOfResourceGroup>
